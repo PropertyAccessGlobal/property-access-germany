@@ -1,0 +1,407 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://r.jina.ai; form-action 'none'">
+<title>Property Access — Commercial Real Estate Analyzer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#122b46;font:14px/1.45 'Segoe UI',Arial,sans-serif}main,header>div{width:min(1240px,94%);margin:auto}header{background:#102942;color:white}header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{padding:18px 0}.brand{font:25px Georgia;letter-spacing:.3px}small{display:block;color:#63748a}header small{color:#c3ceda;font-size:11px;letter-spacing:.8px}.push{margin-left:auto}button,select,input{font:inherit;border:1px solid #d6dee7;border-radius:7px;background:white;padding:10px 13px;color:inherit;max-width:100%;min-width:0}button,select{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:#b08a46}header select{background:#193651;border-color:#51637a}.gold{background:#e5c181;border-color:#e5c181;color:#112942}nav{gap:26px;border-bottom:1px solid #d7dfe7}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:17px 0;color:#627187}nav .on{color:#102942;border-color:#be934d}h1{font:34px Georgia;margin:5px 0;overflow-wrap:anywhere}h2{font-size:18px;margin:0 0 18px}.title{margin:23px 0}.tag{color:#926821;font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:bold}.layout{display:grid;grid-template-columns:36% 1fr;gap:22px;align-items:start}article,.tiles{background:white;border:1px solid #e1e6ec;border-radius:14px;box-shadow:0 4px 14px #15345105;margin-bottom:18px;overflow:hidden}article{padding:23px}.fields,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fields label{display:flex;flex-direction:column;justify-content:end;font-size:13px;color:#506178}.fields input,.fields select{width:100%;margin-top:5px;font-size:15px;color:#112942;font-weight:500}.wide{grid-column:1/-1}input:focus,select:focus{outline:2px solid #c29950}input:invalid{border-color:#bd473b}.tiles{grid-template-columns:repeat(3,1fr);gap:1px;background:#e6ebf0}.tile{background:white;padding:20px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:#566980}.tile b{font-size:clamp(20px,2vw,29px);color:#112942;margin-top:8px;font-weight:600;letter-spacing:-.7px;overflow-wrap:anywhere}.hero{background:linear-gradient(120deg,#102942,#214564);color:white}.hero b{color:#f3cf89}.note{font-size:13px;color:#5a6e83;margin:12px 0}.warn{background:#fff4db;color:#805717;padding:12px;border-radius:8px;margin-bottom:12px}.dark{background:#112e4c;color:white}hr{border:none;border-top:1px solid #e6ebef;margin:19px 0}article .row h2{margin:0}.plot{width:100%;display:block}input[type=range]{width:100%;accent-color:#bb8d42;padding:0}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.legend b{color:#a57528}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:12px 8px;border-bottom:1px solid #e4e9ef}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;font-weight:600}p{line-height:1.6}footer{margin:15px 0 35px;color:#607489}#paper{display:none}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile,article{padding:16px}nav{gap:14px}.title select{max-width:58vw}.push{margin-left:0}header .push{margin-left:auto}}
+@media print{body{background:white;font-size:10pt}header,main{display:none}#paper{display:block}section{break-before:page}section:first-child{break-before:auto}td,th{padding:4px}h1{font-size:21pt}.plot{max-height:210px}@page{size:A4;margin:14mm}}
+.layout>*,.fields>*,.title>*,.tile{min-width:0}body{overflow-wrap:anywhere}select,input,button{min-height:44px}input[type=checkbox]{min-height:0;width:19px;height:19px;vertical-align:middle;accent-color:#163854}li{margin:10px 0}textarea{width:100%;height:220px}.sum{background:#f4f6f9;padding:12px;margin:12px 0;border-radius:8px}.sum p{margin:0 0 6px}.note{line-height:1.55}.title>div{max-width:100%}#pick{max-width:320px}.printOpt{display:block;margin:12px 0;text-align:right}.scroll th button{white-space:normal;max-width:240px}ol{padding-left:23px}
+@media screen and (max-width:950px){.fields input,.fields select,select{font-size:16px}.note,.fields label,.tile{font-size:14px}.layout{gap:0}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile b{font-size:22px}#pick{max-width:100%}.title>div{width:100%}.printOpt{text-align:left}nav{gap:0;justify-content:space-between}nav button{padding:10px 4px}article{padding:18px}}
+@media screen and (max-width:620px){header>div{padding:12px 0;gap:8px}.brand{font-size:22px}header small{font-size:10px}header .push{margin:0}#pdf{margin-left:auto}nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px}.title{margin:15px 0;gap:8px}h1{font-size:27px}#pick{flex:1;min-width:0;width:0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.tile b{font-size:clamp(16px,4.6vw,22px);letter-spacing:-.4px}.fields{gap:12px}.fields input,.fields select{padding:10px 7px}.legend{gap:4px;display:grid}.plot{font-size:21px}article{padding:14px}.scroll{padding:8px}.scroll table,.scroll tbody,.scroll tr,.scroll td,.scroll th{display:block;white-space:normal;text-align:left}.scroll tr{margin-bottom:10px}.scroll td:first-child,.scroll th:first-child{background:#edf1f6;font-weight:bold}.scroll td:not(:first-child){display:flex;justify-content:space-between;gap:8px;text-align:right}.scroll td:not(:first-child):before{content:attr(data-name);text-align:left;color:#5a6e83;max-width:52%}.scroll th button{max-width:100%}.tag{letter-spacing:1px}}
+@media screen and (max-width:420px){.fields{grid-template-columns:1fr}.tile:nth-child(6){grid-column:1/-1}.tile:first-child{grid-column:1/-1}.tile:first-child b{font-size:26px}.tile b{white-space:normal}.plot{font-size:22px}}
+@media print{section{font-size:9pt}section p,section .note{font-size:9pt;margin:5px 0}section .plot{max-height:176px}section h1{margin:6px 0}section h2{margin-top:20px}section td,section th{white-space:normal;padding:3px}section li{break-inside:avoid}.legend{break-after:avoid}}
+@media screen and (max-width:365px){.tiles{grid-template-columns:1fr}.tile{padding:10px 14px}.tile b{font-size:20px;margin-top:3px}}
+@media screen and (max-width:620px){.plot{font-size:26px}.tile{hyphens:auto}}
+@media print{#paper ol{overflow:visible;break-inside:auto}#paper li{page-break-inside:avoid;break-inside:avoid;white-space:normal;overflow-wrap:anywhere}#paper section h2{break-after:avoid}}
+</style>
+<header><div><svg width="38" height="43" viewBox="0 0 38 43" fill="none" stroke="#e4bf7d" stroke-width="2.4"><path d="M3 39V15L19 4V39M10 39V19L14 16V39M25 39V10L35 17V39M30 21V39"/></svg><div><div class="brand">Property Access</div><small>Commercial Real Estate Analyzer</small></div><select class="push" id="lang" aria-label="Language"><option>RU</option><option>EN</option><option>DE</option></select><button class="gold" id="pdf" onclick="report()">PDF</button></div></header>
+<main><nav id="tabs"></nav><div id="view"></div><div id="taxFooter"></div><footer id="foot"></footer></main><div id="paper"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let L=0,i=0,page=0,mode=0,shift=0,ok=true
+const t=s=>s.split('|')[L], tr=a=>a.map(t), locales=['ru-RU','en-GB','de-DE']
+let data=[['Nordbogen · Berlin',0,8400000,504000,6,4200,6.5,9,24000,3,false,false],['Elbwerk · Hamburg',1,6200000,403000,6.5,8100,8,10,28000,4,false,false],['Lindenhof · Köln',2,3750000,225000,6,1500,4,11,19000,2,false,false]]
+try{let saved=JSON.parse(localStorage.getItem('propertyAccess_v2'));if(saved){data=saved.data;i=saved.i;L=saved.L}}catch{ok=false}
+function save(){try{localStorage.setItem('propertyAccess_v2',JSON.stringify({data,i,L}));ok=true}catch{ok=false}
+$('foot').textContent=ok?t('Автосохранение в этом браузере · Демообъекты вымышлены · Германия |Autosaved in this browser · Fictional demo properties · Germany|Automatisch in diesem Browser gespeichert · Fiktive Beispiele · Deutschland'):t('Сохранение недоступно. Распечатайте отчёт перед закрытием.|Storage unavailable. Print before closing.|Speichern nicht möglich. Vor dem Schließen drucken.')}
+const labels=['Название|Name|Name','Тип объекта|Property type|Objektart','Цена покупки, €|Purchase price, €|Kaufpreis, €','Аренда за год, €|Annual rent, €|Jahresmiete, €','Заявленная ставка, %|Quoted yield, %|Angegebene Rendite, %','Площадь, м²|Area, m²|Fläche, m²','WALT, лет|WALT, years|WALT, Jahre','Расходы на покупку, % цены|Acquisition costs, % of price|Kaufnebenkosten, % vom Preis','Расходы собственника, €/год|Owner costs, €/year|Eigentümerkosten, €/Jahr','Потери аренды, %|Rental loss, %|Mietausfall, %']
+const types=['Офис|Office|Büro','Логистика|Logistics|Logistik','Торговля|Retail|Einzelhandel','Гостиница|Hotel|Hotel','Производство|Industrial|Industrie','Смешанный|Mixed use|Mischnutzung','Другое|Other|Sonstiges','Ресторан|Restaurant|Restaurant','Торговый центр|Shopping Center|Einkaufszentrum','Торговый парк|Retail Park|Fachmarktzentrum','Девелоперский проект|Development Project|Projektentwicklung']
+const metrics=['Чистая начальная доходность|Net initial yield|Nettoanfangsrendite','Доходность без расходов|Unadjusted yield|Bruttoanfangsrendite','Мультипликатор|Rent multiple|Kaufpreisfaktor','Цена за м²|Price per m²|Preis pro m²','Аренда за м² в год|Rent per m² / year|Miete pro m² / Jahr','Всего вложений|Total investment|Gesamtinvestition','Остаток дохода за год|Adjusted annual income|Bereinigter Jahresertrag']
+const descriptions=['Остаток дохода / все вложения × 100. До финансирования и налогов на доход.|Adjusted income / total investment × 100, before financing and income taxes.|Bereinigter Ertrag / Gesamtinvestition × 100 vor Finanzierung und Ertragsteuern.','Введённая аренда / цена × 100, без новых корректировок.|Entered rent / price × 100 before further adjustments.|Eingegebene Miete / Preis × 100 vor weiteren Abzügen.','Цена / годовая аренда. При нулевой аренде не определён.|Price / annual rent. Undefined at zero rent.|Preis / Jahresmiete. Bei Nullmiete undefiniert.','Цена / площадь.|Price / area.|Preis / Fläche.','Годовая аренда / площадь.|Annual rent / area.|Jahresmiete / Fläche.','Цена плюс разовые затраты на покупку, включая налог на приобретение, нотариуса, регистрацию и комиссию.|Price plus one-time costs including transfer tax, notary, registration and brokerage.|Preis plus Grunderwerbsteuer, Notar, Grundbuch und Maklerkosten.','Аренда × (1 − потери / 100) минус невозмещаемые годовые расходы. Уже учтённые вычеты пропускаются.|Rent × (1 − loss / 100) less non-recoverable annual costs. Prior deductions are skipped.|Miete × (1 − Ausfall / 100) abzüglich nicht umlagefähiger Jahreskosten. Bereits berücksichtigte Abzüge entfallen.']
+const caution='Annual Net Rent не гарантирует чистую прибыль. Введите только невозмещаемые расходы и дополнительные потери. Если вычет полностью включён в аренду, отметьте это ниже.|Annual Net Rent does not guarantee net profit. Enter only non-recoverable costs and additional losses. Mark deductions already fully reflected in rent.|Annual Net Rent ist kein garantierter Reingewinn. Nur nicht umlagefähige Kosten und zusätzliche Ausfälle erfassen. Bereits vollständig abgezogene Posten markieren.'
+const included='Уже вычтено из аренды|Already deducted from rent|Bereits von der Miete abgezogen'
+const extra='WALT — средневзвешенный оставшийся срок аренды. WALT и заявленная доходность служат для справки.|WALT is the weighted average remaining lease term. WALT and quoted yield are for reference.|WALT ist die gewichtete Restmietlaufzeit. WALT und angegebene Rendite dienen als Referenz.'
+function calc(d,x=0,m=0){
+let [,,p,r,,a,,k,c,v,C,V]=d
+if(p!=null&&m===0)p*=1+x/100
+if(r!=null&&m===1)r*=1+x/100
+if(C)c=0;if(V)v=0
+let total=p?p+amount(d,p):null,net=r==null?null:r*(1-(v??0)/100)-(c??0)
+return [total&&net!=null?net/total*100:null,p&&r!=null?r/p*100:null,p&&r?p/r:null,p&&a?p/a:null,a&&r!=null?r/a:null,total,net]}
+const f=(n,d=2)=>n==null?'—':n.toLocaleString(locales[L],{minimumFractionDigits:d,maximumFractionDigits:d}),fmt=(n,j)=>n==null?'—':f(n,j<3||j===4?2:0)+[' %',' %','×',' €',' €',' €',' €'][j]
+const lands=['—','Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'], rates=[null,5,3.5,6,6.5,5.5,5.5,6,6,5,6.5,5,6.5,5.5,5,6.5,5]
+const ways=['Процент цены|Percentage of price|Prozent vom Preis','Общая сумма, €|Total amount, €|Gesamtbetrag, €','По статьям|Itemised costs|Einzelkosten']
+const costs='Расходы на покупку|Acquisition costs|Kaufnebenkosten',state='Федеральная земля|Federal state|Bundesland'
+labels.push('','','',ways[1],state,'Нотариус, €|Notary, €|Notar, €','Регистрация, €|Land register, €|Grundbuch, €','Комиссия и прочее, €|Brokerage and other, €|Makler und Sonstiges, €')
+const help=[
+'Разовые затраты сверх цены. Запросите смету нотариуса, тарифы Grundbuch и договор с брокером. Укажите итог или заполните статьи. Учитывается только выбранный режим.|One-time costs on top of price. Check the notary estimate, land registry fees and broker agreement. Enter a total or itemise. Only the active method counts.|Einmalige Kosten zusätzlich zum Preis. Notarkostenvoranschlag, Grundbuchgebühren und Maklervertrag prüfen. Nur die aktive Eingabe zählt.',
+'Ежегодные расходы, которые не оплачивает арендатор, например управление, страховка и текущий ремонт. Сверьте договоры и годовые отчёты управляющего. Капремонт оцените отдельно.|Annual costs not recovered from tenants, such as management, insurance and maintenance. Check leases and annual manager statements. Assess capital works separately.|Jährliche nicht umgelegte Kosten wie Verwaltung, Versicherung und Instandhaltung. Mietverträge und Jahresabrechnungen prüfen. Investitionen separat bewerten.',
+'Доля годовой аренды, которую можно недополучить из-за простоя, льгот или неплатежей. Сверьте реестр арендаторов, историю вакансий и задолженности.|Share of annual rent at risk from vacancy, concessions or defaults. Check the rent roll, vacancy records and arrears.|Anteil der Jahresmiete, der durch Leerstand, Nachlässe oder Ausfälle entfällt. Mieterliste, Leerstand und Rückstände prüfen.']
+const official='https://www.gtai.de/en/invest/investment-guide/corporate-taxation-in-germany'
+const reader='https://r.jina.ai/'+official, taxKey='pa.grEst.1'
+const aliases=new Map(lands.map((n,j)=>[n,j]))
+;['Baden-Wuerttemberg','Bavaria','Berlin','Brandenburg','Bremen','Hamburg','Hesse','Mecklenburg-Western Pomerania','Lower Saxony','North Rhine-Westphalia','Rhineland-Palatinate','Saarland','Saxony','Saxony-Anhalt','Schleswig-Holstein','Thuringia'].forEach((n,j)=>aliases.set(n,j+1))
+const yearNow=()=>Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Europe/Berlin'}).format(new Date()))
+let taxYear=2026, checked=0, busy=false, stateTax=0, attempt=0, unsaved=false
+function validRates(a){return Array.isArray(a)&&a.length===17&&a[0]===null&&a.slice(1).every(n=>Number.isFinite(n)&&n>=1&&n<=15)}
+function parseTax(text){
+ if(!text.includes('URL Source: '+official+'\n'))throw Error()
+ const blocks=text.replace(/\r/g,'').split(/^#{1,6}\s+Real Estate Transfer Tax Rates in the Federal States (20\d\d)[ \t]*$/mi)
+ if(blocks.length!==3||+blocks[1]!==yearNow()||+blocks[1]<taxYear)throw Error()
+ let values=Array(17).fill(null)
+ for(const line of blocks[2].trim().split('\n')){
+  if(!line.trim())continue
+  if(/^\[Add to dossier\]|^#/.test(line))break
+  let row=line.replace(/\*/g,'').trim().match(/^(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*:\s*(.+)$/)
+  if(!row)throw Error()
+  for(let n of row[2].split(',')){
+   let j=aliases.get(n.trim())
+   if(!j||values[j]!==null)throw Error()
+   values[j]=Number(row[1].replace(',','.'))
+  }
+ }
+ if(!validRates(values))throw Error()
+ return values
+}
+function installTax(o){rates.splice(0,17,...o.values);checked=o.time;taxYear=o.year}
+try{
+ let o=JSON.parse(localStorage.getItem(taxKey))
+ if(o&&validRates(o.values)&&Number.isInteger(o.year)&&o.year>=2026&&o.year<=yearNow()&&Number.isSafeInteger(o.time)&&o.time>0&&o.time<=Date.now())installTax(o)
+}catch{}
+function taxInfo(print=false){
+ let date=checked?new Date(checked).toLocaleString(locales[L]):t('21.12.2026 (встроенные данные)|21 Dec 2026 (built-in data)|21.12.2026 (integriert)')
+ let msg=busy?t('Проверяем ставки…|Checking rates…|Sätze werden geprüft…'):stateTax===1?t('Проверено 16 земель|16 states checked|16 Länder geprüft'):stateTax===2?t('Нет сети. Используются последние доступные ставки.|Offline. Using last available rates.|Offline. Letzte verfügbare Sätze in Verwendung.'):stateTax===3?t('Источник недоступен или таблица не прошла проверку. Сохранены прежние ставки.|Source unavailable or table invalid. Previous rates retained.|Quelle nicht erreichbar oder Tabelle ungültig. Bisherige Sätze bleiben erhalten.'):''
+ if(unsaved)msg+=' '+t('Новые ставки доступны только до закрытия страницы.|New rates are available for this session only.|Neue Sätze nur für diese Sitzung verfügbar.')
+ return '<div class="note"><a style="color:inherit" href="'+official+'" target="_blank" rel="noopener noreferrer">Germany Trade &amp; Invest · Grunderwerbsteuer '+taxYear+'</a> · Jina Reader<br>'+t('Последняя успешная проверка|Last successful check|Letzte erfolgreiche Prüfung')+' — '+date+'</div><div class="'+(stateTax>1||unsaved?'warn':'note')+'" role="status">'+msg+'</div>'+(print?'':'<button '+(busy?'disabled':'')+' onclick="checkTax()">'+t('↻ Проверить ставки|↻ Check rates|↻ Sätze prüfen')+'</button>')
+}
+function citation(print=false){return '<div class="taxBox">'+taxInfo(print)+'</div><p class="note">'+t('Для оценки налоговая база равна цене. Уточните базу и ставку на дату сделки у нотариуса.|Price is used as the estimated tax base. Confirm the base and rate at closing with the notary.|Kaufpreis als geschätzte Bemessungsgrundlage. Grundlage und Satz zum Kaufdatum beim Notar prüfen.')+'</p>'}
+function refreshTax(){
+ document.querySelectorAll('main .taxBox').forEach(el=>el.innerHTML=taxInfo())
+ $('taxFooter').innerHTML=document.querySelector('main .taxBox')?'':taxInfo()
+}
+async function checkTax(){
+ if(busy)return
+ attempt=Date.now()
+ if(!navigator.onLine){stateTax=2;refreshTax();return}
+ busy=true;refreshTax()
+ let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000)
+ try{
+  let res=await fetch(reader,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal})
+  if(!res.ok)throw Error()
+  let text=await res.text()
+  if(text.length>1000000)throw Error()
+  let snapshot={values:parseTax(text),year:yearNow(),time:Date.now()}
+  try{localStorage.setItem(taxKey,JSON.stringify(snapshot));unsaved=false}catch{unsaved=true}
+  installTax(snapshot);stateTax=1
+ }catch{stateTax=navigator.onLine?3:2}
+ finally{
+  clearTimeout(timer);busy=false
+  if(!page)update()
+  if(page===1){let el=document.querySelector('#view .scroll');if(el){let x=el.scrollLeft;el.outerHTML=compareAll().split('</article>')[0]+'</article>';document.querySelector('#view .scroll').scrollLeft=x}}
+  refreshTax()
+ }
+}
+function dueTax(){if(!document.hidden&&Date.now()-attempt>=(stateTax===1?3600000:300000))checkTax()}
+window.addEventListener('online',checkTax)
+window.addEventListener('offline',()=>{stateTax=2;refreshTax()})
+document.addEventListener('visibilitychange',dueTax)
+window.addEventListener('pageshow',dueTax)
+setInterval(dueTax,60000)
+function amount(d,p=d[2]){return d[12]===1?d[13]??0:d[12]===2?p*rates[d[14]||0]/100+[15,16,17].reduce((a,j)=>a+(d[j]??0),0):p*(d[7]??0)/100}
+function omitted(d){return [...(d[12]===2?[14,15,16,17]:[d[12]===1?13:7]),8,9].filter(j=>!(j===8&&d[10]||j===9&&d[11])&&(d[j]==null||j===14&&!d[j])).map(j=>j===14?'Grunderwerbsteuer':t(labels[j]))}
+function warning(d){
+let missing=[0,2,3,4,5,6].filter(j=>d[j]==null||d[j]===''||([2,5].includes(j)&&!d[j])).map(j=>t(labels[j])),out=omitted(d)
+return (missing.length?'<div class="warn">'+t('Проверьте поля|Check fields|Felder prüfen')+' — '+missing.join(' · ')+'</div>':'')+(out.length?'<div class="warn"><b>'+t('Предварительно. Не учтены|Preliminary. Excluded|Vorläufig. Nicht enthalten')+'</b> — '+out.join(' · ')+'. '+t('Доходность может быть завышена.|Yield may be overstated.|Rendite eventuell zu hoch.')+'</div>':'')}
+function breakdown(d){
+let rate=rates[d[14]||0]
+return (d[12]===2?'<p>'+lands[d[14]||0]+' · Grunderwerbsteuer '+(rate?f(rate,1)+' %':'—')+' · '+fmt(rate&&d[2]?rate*d[2]/100:null,5)+'</p>':'')+'<b>'+t(costs)+' ≈ '+fmt(d[2]?amount(d):null,5)+'</b>'}
+function acquisition(d){
+return '<p class="note">'+t(help[0])+'</p><div class="fields"><label class="wide">'+t(costs)+'<select id="way" onchange="data[i][12]=this.selectedIndex;render()">'+opts(tr(ways),d[12]||0)+'</select></label>'+(d[12]===2?'<label class="wide">'+t(state)+'<select id="land" onchange="data[i][14]=this.selectedIndex;save();update()">'+opts(lands,d[14]||0)+'</select></label>'+[15,16,17].map(field).join(''):field(d[12]===1?13:7))+'</div><div class="sum" id="subtotal"></div>'+(d[12]===2?citation():'')+'<p class="note">'+t('Неизвестные затраты и потери оставьте пустыми. Если их точно нет, введите 0.|Leave unknown costs and losses blank. Enter 0 if confirmed absent.|Unbekannte Kosten und Ausfälle leer lassen. Bei bestätigtem Wegfall 0 eingeben.')+'</p>'}
+const ask='Какие данные необходимо запросить у продавца|What to request from the seller|Welche Angaben beim Verkäufer anzufragen sind'
+const sellerCatalog={
+ "7": [
+  "Если есть арендатор, это головная компания сети, франчайзи или независимый оператор?|If leased, is the tenant the restaurant chain’s parent company, a franchisee or an independent operator?|Falls vermietet, ist der Mieter die Konzernmutter der Restaurantkette, ein Franchisenehmer oder ein unabhängiger Betreiber?",
+  "Если ресторан работает по франшизе, каков срок договора и есть ли гарантия головной компании?|If franchised, how long does the franchise agreement run and is there a parent company guarantee?|Bei Franchisebetrieb, wie lange läuft der Franchisevertrag und liegt eine Garantie der Muttergesellschaft vor?",
+  "При аренде ставка фиксирована или зависит от оборота ресторана?|If leased, is rent fixed or linked to restaurant sales?|Ist die Miete bei Vermietung fest oder umsatzabhängig?",
+  "Если данные доступны, каковы оборот ресторана и доля аренды в обороте?|If available, what are restaurant sales and the rent-to-sales ratio?|Wie hoch sind, soweit bekannt, der Restaurantumsatz und die Mietbelastung in Prozent des Umsatzes?",
+  "Кому принадлежит кухонное и ресторанное оборудование, если оно имеется?|Who owns any kitchen and restaurant equipment on site?|Wem gehört die gegebenenfalls vorhandene Küchen- und Restaurantausstattung?",
+  "Кто оплачивает ремонт вентиляции, вытяжки, жироуловителей и противопожарных систем, если они установлены?|Who pays for repairs to any ventilation, extraction, grease traps and fire protection systems?|Wer trägt die Reparaturkosten für vorhandene Lüftungsanlagen, Abluftanlagen, Fettabscheider und Brandschutzsysteme?",
+  "Получены ли необходимые разрешения для ресторана и какие ограничения действуют по шуму и времени работы?|Are all required restaurant permits in place and what noise and opening-hour restrictions apply?|Liegen alle erforderlichen Genehmigungen für den Restaurantbetrieb vor und welche Lärm- und Öffnungszeitbeschränkungen gelten?",
+  "Если сеть требует модернизации помещения, кто её финансирует?|Who funds any upgrades required by a restaurant chain?|Wer finanziert etwaige von der Restaurantkette verlangte Modernisierungen?",
+  "Можно ли сдать помещение другому ресторанному оператору без значительной реконструкции?|Could another restaurant operator lease the premises without major alterations?|Ist eine Neuvermietung an einen anderen Gastronomiebetrieb ohne größere Umbauten möglich?",
+  "Входят ли в сделку парковка, прилегающая территория и полоса обслуживания автомобилей (Drive-through), если они имеются?|Does the sale include any parking, adjacent land and drive-through facilities?|Umfasst der Kauf vorhandene Parkplätze, angrenzende Flächen und eine etwaige Drive-through-Spur?"
+ ],
+ "3": [
+  "Гостиница сдана в аренду, управляется оператором или эксплуатируется собственником?|Is the hotel leased, managed by an operator or owner-operated?|Ist das Hotel verpachtet, wird es von einem Betreiber geführt oder vom Eigentümer selbst betrieben?",
+  "При наличии гостиничного оператора какое юридическое лицо выступает оператором?|If there is a hotel operator, which legal entity operates the hotel?|Welche juristische Person führt das Hotel, sofern ein Betreiber eingesetzt ist?",
+  "Предусмотрены ли гарантированная минимальная аренда и переменная часть дохода?|Is there a guaranteed minimum rent or a variable income component?|Gibt es eine garantierte Mindestpacht oder eine variable Ertragskomponente?",
+  "Какова среднегодовая загрузка гостиницы за каждый из последних трёх лет?|What was average occupancy in each of the past three years?|Wie hoch war die durchschnittliche Auslastung in jedem der letzten drei Jahre?",
+  "Каковы ADR и RevPAR за каждый из последних трёх лет?|What were ADR and RevPAR in each of the past three years?|Wie hoch waren ADR und RevPAR in jedem der letzten drei Jahre?",
+  "Какова операционная прибыль гостиницы и при арендной модели покрывает ли она аренду?|What is the hotel’s operating profit and, if leased, does it cover rent?|Wie hoch ist das operative Ergebnis des Hotels und deckt es bei Verpachtung die Pacht?",
+  "Кто финансирует обновление номеров, мебели и оборудования?|Who funds room refurbishments and replacement of furnishings and equipment?|Wer finanziert die Renovierung der Zimmer und die Erneuerung von Mobiliar und Ausstattung?",
+  "Есть ли резерв FF&E на замену мебели и оборудования?|Is there an FF&E replacement reserve?|Gibt es eine FF&E-Rücklage für den Ersatz von Mobiliar und Ausstattung?",
+  "Когда была последняя реконструкция, какие работы и капитальные затраты ожидаются в ближайшие пять лет?|When was the last refurbishment and what works and capital expenditure are expected over the next five years?|Wann war die letzte Sanierung und welche Arbeiten und Investitionen stehen in den nächsten fünf Jahren an?",
+  "Если гостиница работает под брендом, какую модернизацию он требует?|If branded, what upgrades does the hotel brand require?|Welche Modernisierungen verlangt gegebenenfalls die Hotelmarke?",
+  "При каких условиях можно сменить внешнего оператора, если он есть?|Under what terms can any external operator be replaced?|Unter welchen Bedingungen kann ein etwaiger externer Betreiber gewechselt werden?",
+  "Какие платежи за управление, франшизу и маркетинг предусмотрены, если применимо?|What management, franchise and marketing fees apply, if any?|Welche Management-, Franchise- und Marketinggebühren fallen gegebenenfalls an?",
+  "Если собственник участвует в операционном доходе, как распределяются поступления от номеров, ресторана, парковки и иных услуг при их наличии?|If the owner shares in operating revenue, how are room receipts and any restaurant, parking and ancillary revenues allocated?|Wie werden bei Umsatzbeteiligung des Eigentümers die Erlöse aus Zimmern und gegebenenfalls Gastronomie, Parken und Zusatzleistungen verteilt?"
+ ],
+ "0": [
+  "Сколько арендаторов занимает здание и как между ними распределён арендный доход?|How many tenants occupy the building and how is rent split among them?|Wie viele Mieter nutzen das Gebäude und wie verteilen sich die Mieteinnahmen auf sie?",
+  "Какова текущая доля свободных офисных площадей?|What proportion of office space is vacant today?|Wie hoch ist der aktuelle Leerstandsanteil der Büroflächen?",
+  "Какие офисные договоры аренды истекают в ближайшие три года?|Which office leases expire within the next three years?|Welche Büromietverträge laufen in den nächsten drei Jahren aus?",
+  "Как действующие ставки аренды, если они есть, соотносятся с рыночными ставками аналогичных офисов?|How do any passing rents compare with market rents for similar offices?|Wie verhalten sich etwaige Bestandsmieten zur Marktmiete vergleichbarer Büros?",
+  "Кто финансирует отделку и адаптацию офисов для новых арендаторов?|Who funds fit-out and alterations for incoming office tenants?|Wer finanziert Ausbau und Anpassung der Büros für neue Mieter?",
+  "Можно ли разделить крупные офисы на небольшие блоки, если применимо?|Can any large offices be subdivided into smaller units?|Lassen sich etwaige Großbüros in kleinere Einheiten aufteilen?",
+  "В каком состоянии имеющиеся лифты, вентиляция, отопление и кондиционирование?|What is the condition of any lifts, ventilation, heating and air conditioning systems?|In welchem Zustand sind vorhandene Aufzüge, Lüftungs-, Heizungs- und Klimaanlagen?",
+  "Нужна ли энергетическая модернизация здания?|Does the building need energy efficiency upgrades?|Ist eine energetische Sanierung des Gebäudes erforderlich?",
+  "Сколько парковочных мест имеется и приносят ли они дополнительный доход?|How many parking spaces are there and do they generate additional income?|Wie viele Stellplätze gibt es und bringen sie zusätzliche Einnahmen?",
+  "Возможна ли смена назначения здания с правовой и технической точек зрения?|Is a change of building use legally and technically feasible?|Ist eine Nutzungsänderung des Gebäudes rechtlich und technisch möglich?"
+ ],
+ "8": [
+  "Кто является якорными арендаторами, если они есть, и какова их доля в доходе?|Who are the anchor tenants, if any, and what share of income do they generate?|Welche Ankermieter gibt es gegebenenfalls und welchen Ertragsanteil haben sie?",
+  "Какова текущая заполняемость торговых площадей?|What is the current occupancy rate of retail space?|Wie hoch ist der aktuelle Vermietungsstand der Verkaufsflächen?",
+  "Как менялась посещаемость центра за последние три года?|How has footfall at the centre changed over the past three years?|Wie hat sich die Besucherfrequenz des Centers in den letzten drei Jahren entwickelt?",
+  "Как менялся оборот арендаторов за три года, если данные доступны?|If available, how have tenant sales changed over the past three years?|Wie haben sich die Mieterumsätze in den letzten drei Jahren entwickelt, soweit bekannt?",
+  "Какая доля аренды зависит от оборота арендаторов, если применимо?|What share of rent, if any, is linked to tenant sales?|Welcher Mietanteil ist gegebenenfalls umsatzabhängig?",
+  "При уходе якорного арендатора вправе ли другие арендаторы снизить плату или расторгнуть договор, если применимо?|If an anchor tenant leaves, can others reduce rent or terminate their leases?|Dürfen andere Mieter bei Auszug eines Ankermieters die Miete mindern oder kündigen?",
+  "Есть ли ограничения на размещение конкурирующих магазинов?|Are there restrictions on letting space to competing stores?|Gibt es Beschränkungen für die Ansiedlung konkurrierender Geschäfte?",
+  "Какие расходы на управление, маркетинг и содержание общих зон несёт собственник?|Which management, marketing and common area costs does the owner bear?|Welche Kosten für Verwaltung, Marketing und Gemeinschaftsflächen trägt der Eigentümer?",
+  "Какие крупные реконструкции и обновления центра ожидаются в ближайшие пять лет и каких вложений они потребуют?|What major renovations and upgrades are expected at the centre over the next five years and at what cost?|Welche größeren Umbauten und Modernisierungen des Centers stehen in den nächsten fünf Jahren an und was kosten sie?",
+  "Какие конкурирующие торговые объекты есть в зоне охвата центра?|Which competing retail properties are in the centre’s catchment area?|Welche konkurrierenden Handelsimmobilien liegen im Einzugsgebiet des Centers?"
+ ],
+ "9": [
+  "Какие сети входят в число основных арендаторов и какую долю дохода обеспечивают, если применимо?|Which chains, if any, are major tenants and what income share do they generate?|Welche Ketten zählen gegebenenfalls zu den Hauptmietern und welchen Ertragsanteil haben sie?",
+  "Когда истекают договоры крупнейших арендаторов, если они есть?|When do the largest tenants’ leases expire, if applicable?|Wann enden gegebenenfalls die Mietverträge der größten Mieter?",
+  "Есть ли продуктовый якорный арендатор?|Is there a grocery anchor tenant?|Gibt es einen Lebensmittelhändler als Ankermieter?",
+  "Какова текущая заполняемость торговых площадей?|What is the current occupancy rate of retail space?|Wie hoch ist der aktuelle Vermietungsstand der Verkaufsflächen?",
+  "Каковы зона охвата, транспортная доступность и возможности парковки?|What are the catchment area, transport links and parking arrangements?|Wie sind Einzugsgebiet, Verkehrsanbindung und Parkmöglichkeiten beschaffen?",
+  "Кто оплачивает содержание наружной территории и парковки, если она есть?|Who pays for upkeep of outdoor areas and any parking facilities?|Wer trägt die Kosten für Außenanlagen und etwaige Parkflächen?",
+  "Какие торговые форматы и ассортимент разрешены градостроительными документами?|Which retail formats and product ranges do planning rules permit?|Welche Betriebsformen und Sortimente sind bauplanungsrechtlich zulässig?",
+  "Можно ли разделить крупные торговые помещения на отдельные блоки, если применимо?|Can any large retail units be subdivided?|Lassen sich größere Verkaufsflächen gegebenenfalls unterteilen?",
+  "Есть ли договорные ограничения на размещение конкурирующих сетей?|Do contracts restrict letting to competing chains?|Bestehen vertragliche Beschränkungen für konkurrierende Handelsketten?",
+  "Кто отвечает за текущий и капитальный ремонт кровли, фасадов и инженерных систем торговых блоков?|Who is responsible for routine and major repairs to roofs, façades and building services of the retail units?|Wer ist für Instandhaltung und größere Reparaturen an Dächern, Fassaden und Haustechnik der Ladeneinheiten zuständig?"
+ ],
+ "2": [
+  "Если магазин сдан в аренду, арендатор является головной компанией сети, дочерней компанией или независимым предприятием?|If the store is leased, is the tenant the chain’s parent, a subsidiary or an independent business?|Ist der Mieter bei Vermietung die Konzernmutter, eine Tochtergesellschaft oder ein unabhängiges Unternehmen?",
+  "Если применимо, предоставляет ли материнская компания гарантию аренды?|Does the parent company guarantee rent, if applicable?|Garantiert die Muttergesellschaft gegebenenfalls die Mietzahlungen?",
+  "Известно ли, планирует ли действующий арендатор, если он есть, продолжать работу здесь?|Is anything known about any current tenant’s plans to stay at this location?|Gibt es Hinweise, ob ein etwaiger Bestandsmieter am Standort bleiben möchte?",
+  "Каковы оборот магазина и доля аренды в обороте, если данные доступны?|If available, what are store sales and the rent-to-sales ratio?|Wie hoch sind, soweit bekannt, Ladenumsatz und Mietbelastung in Prozent des Umsatzes?",
+  "Кто отвечает за ремонт холодильного и торгового оборудования, если оно имеется?|Who repairs any refrigeration and retail equipment?|Wer repariert vorhandene Kühlanlagen und Ladeneinrichtungen?",
+  "Какие торговые форматы разрешены в помещении?|Which retail formats are permitted on the premises?|Welche Einzelhandelsformate sind in den Räumen zulässig?",
+  "Как организованы доставка и разгрузка товаров?|How are deliveries and unloading handled?|Wie sind Warenanlieferung und Entladung organisiert?",
+  "Какова рыночная аренда аналогичных магазинов?|What is the market rent for comparable stores?|Wie hoch ist die Marktmiete vergleichbarer Ladengeschäfte?",
+  "Входят ли парковка и прилегающая территория в сделку, если они имеются?|Does the sale include any parking and adjoining land?|Sind vorhandene Stellplätze und angrenzende Flächen im Kauf enthalten?"
+ ],
+  "1": [
+  "Какова полезная высота складских помещений?|What is the clear height of the warehouse space?|Wie hoch ist die lichte Nutzhöhe der Lagerflächen?",
+  "Какова допустимая нагрузка на пол?|What is the permitted floor load?|Wie hoch ist die zulässige Bodenbelastung?",
+  "Сколько погрузочных ворот и доков имеется?|How many loading doors and docks are there?|Wie viele Verladetore und Laderampen gibt es?",
+  "Разрешена ли круглосуточная эксплуатация объекта?|Is round-the-clock operation permitted?|Ist ein Betrieb rund um die Uhr zulässig?",
+  "Как организованы подъезд, парковка и маневрирование грузовиков?|How are lorry access, parking and manoeuvring arranged?|Wie sind Zufahrt, Parken und Rangieren für Lkw organisiert?",
+  "Какова доступная электрическая мощность?|How much electrical capacity is available?|Welche elektrische Anschlussleistung steht zur Verfügung?",
+  "Какие противопожарные системы установлены и для каких категорий хранения они предназначены, если применимо?|What fire protection systems are installed, if any, and which storage classes do they cover?|Welche Brandschutzsysteme sind gegebenenfalls installiert und für welche Lagerklassen sind sie ausgelegt?",
+  "Кто отвечает за текущий и капитальный ремонт кровли, полов, ворот и имеющихся противопожарных систем?|Who handles routine and major repairs to the roof, floors, doors and any fire protection systems?|Wer trägt die Verantwortung für Wartung und größere Reparaturen an Dach, Böden, Toren und vorhandenen Brandschutzanlagen?",
+  "Какие категории товаров разрешено хранить в здании?|Which goods may be stored in the building?|Welche Warengruppen dürfen im Gebäude gelagert werden?",
+  "Можно ли разделить склад между несколькими арендаторами?|Can the warehouse be divided among multiple tenants?|Kann die Halle für mehrere Mieter aufgeteilt werden?",
+  "Если имеется складское оборудование, кому оно принадлежит и кто отвечает за демонтаж?|Who owns any warehouse equipment and who is responsible for removing it?|Wem gehört gegebenenfalls die Lagertechnik und wer ist für deren Demontage zuständig?",
+  "Есть ли солнечные панели или отдельные договоры использования кровли?|Are there solar panels or separate roof-use agreements?|Gibt es Solaranlagen oder gesonderte Dachnutzungsverträge?"
+ ],
+ "4": [
+  "Какие виды производства разрешены на объекте?|Which types of manufacturing are permitted on site?|Welche Produktionsarten sind am Standort zulässig?",
+  "Какие экологические и производственные разрешения действуют?|Which environmental and operating permits are in force?|Welche Umwelt- und Betriebsgenehmigungen gelten?",
+  "Исследовались ли почва и грунтовые воды и известны ли загрязнения или иные экологические риски?|Have soil and groundwater been tested and is any contamination or other environmental risk known?|Wurden Boden und Grundwasser untersucht und sind Altlasten oder andere Umweltrisiken bekannt?",
+  "Каковы доступные мощности электричества, газа и воды?|What electricity, gas and water supply capacities are available?|Welche Anschlusskapazitäten bestehen für Strom, Gas und Wasser?",
+  "Как очищаются промышленные стоки, если они образуются?|How is any industrial wastewater treated?|Wie wird gegebenenfalls Industrieabwasser gereinigt?",
+  "Включено ли имеющееся производственное оборудование в цену сделки?|Is any production equipment included in the purchase price?|Sind etwaige Produktionsanlagen im Kaufpreis enthalten?",
+  "Кто отвечает за демонтаж оборудования и восстановление помещений при выезде арендатора, если применимо?|If applicable, who removes equipment and reinstates the premises when a tenant leaves?|Wer übernimmt gegebenenfalls bei Mieterauszug den Abbau der Anlagen und die Wiederherstellung der Räume?",
+  "Какие ограничения действуют по шуму, выбросам и режиму работы?|What limits apply to noise, emissions and operating hours?|Welche Auflagen gelten für Lärm, Emissionen und Betriebszeiten?",
+  "Можно ли адаптировать здание для другого производства или логистики?|Can the building be adapted for other manufacturing or logistics uses?|Kann das Gebäude für andere Produktionszwecke oder Logistik umgerüstet werden?",
+  "Есть ли обязательства по рекультивации территории?|Are there any site remediation or restoration obligations?|Bestehen Sanierungs- oder Rekultivierungspflichten für das Gelände?"
+ ],
+ "5": [
+  "Какие виды использования объединяет объект и как между ними распределена площадь?|Which uses does the property combine and how is floor space allocated among them?|Welche Nutzungen umfasst das Objekt und wie verteilen sich die Flächen darauf?",
+  "Каков арендный доход каждой части объекта отдельно?|What rental income does each component generate?|Welche Mieteinnahmen erzielt jeder Teilbereich?",
+  "Как распределяются общие эксплуатационные расходы?|How are shared operating costs allocated?|Wie werden gemeinsame Betriebskosten verteilt?",
+  "Есть ли отдельные счётчики и инженерные системы?|Are there separate meters and building services systems?|Gibt es getrennte Zähler und haustechnische Anlagen?",
+  "Какие договорные условия и нормы арендного права применяются к каждой части?|Which lease terms and tenancy laws apply to each component?|Welche Vertragsbedingungen und mietrechtlichen Vorschriften gelten je Teilbereich?",
+  "Возможна ли юридически и технически отдельная продажа частей объекта?|Is a separate sale of each component legally and technically feasible?|Ist der Einzelverkauf der Teilbereiche rechtlich und technisch möglich?",
+  "Каков налоговый режим сделки и как применяется НДС к каждой части объекта?|How is the transaction taxed and how does VAT apply to each component?|Wie wird der Erwerb steuerlich behandelt und welche Umsatzsteuerregelung gilt je Teilbereich?",
+  "Есть ли конфликты между видами использования из-за шума, доставки или режима работы?|Are there conflicts between uses due to noise, deliveries or operating hours?|Bestehen Nutzungskonflikte wegen Lärm, Anlieferung oder Betriebszeiten?",
+  "Какова вакантность каждой части объекта?|What is the vacancy rate for each component?|Wie hoch ist der Leerstand je Teilbereich?"
+ ],
+ "10": [
+  "На какой стадии находится проект?|What stage has the project reached?|In welcher Phase befindet sich das Projekt?",
+  "Получены ли необходимые разрешения на строительство и согласования?|Have all required building permits and approvals been obtained?|Liegen alle erforderlichen Baugenehmigungen und Zustimmungen vor?",
+  "Какие права на участок приобретаются — собственность, Erbbaurecht или иные права?|Which land rights are being acquired — ownership, a hereditary building right (Erbbaurecht) or other rights?|Welche Grundstücksrechte werden erworben – Eigentum, Erbbaurecht oder andere Rechte?",
+  "Какова полная стоимость завершения строительства и какие расходы уже понесены?|What is the total cost to complete construction and what has already been spent?|Wie hoch sind die gesamten Fertigstellungskosten und welche Kosten sind bereits angefallen?",
+  "Есть ли резерв на превышение строительной сметы?|Is there a contingency for construction cost overruns?|Gibt es eine Reserve für Baukostenüberschreitungen?",
+  "Какие договоры заключены с подрядчиками и зафиксирована ли стоимость работ?|Which contractor agreements are in place and are prices fixed?|Welche Bauverträge wurden geschlossen und sind die Preise fest vereinbart?",
+  "Когда планируются завершение строительства и ввод объекта в эксплуатацию?|When are completion and commissioning scheduled?|Wann sind Fertigstellung und Inbetriebnahme geplant?",
+  "Есть ли подписанные предварительные договоры аренды?|Have any pre-lease agreements been signed?|Gibt es unterzeichnete Mietvorverträge?",
+  "Каков прогноз годовой аренды и на чём он основан?|What annual rent is forecast and on what basis?|Wie hoch ist die prognostizierte Jahresmiete und worauf beruht sie?",
+  "Кто отвечает за задержки строительства и превышение бюджета?|Who bears the risk of construction delays and budget overruns?|Wer haftet für Bauverzögerungen und Budgetüberschreitungen?",
+  "Какова прогнозная стоимость готового объекта и чем она подтверждается?|What is the projected value on completion and what supports it?|Welcher Wert wird nach Fertigstellung erwartet und wie ist er belegt?",
+  "Какие гарантии подрядчиков и страхование строительства предусмотрены?|Which contractor warranties and construction insurance are provided?|Welche Gewährleistungen der Auftragnehmer und Bauversicherungen sind vorgesehen?"
+ ]
+}
+function questions(d,forPDF=false){
+ const pool=new Map()
+ const [,kind,p,r,y,area,w,k,c,v,C,V,mode=0,sum,land,notary,reg,other]=d
+ const dev=kind===10,active=!dev,byItem=mode===2
+ const priority=[],normal=[],seen=new Set()
+ const num=n=>n.toLocaleString(locales[L],{maximumFractionDigits:12})
+ const eur=n=>num(n)+' €',pct=n=>num(n)+' %'
+ function askOne(key,text,first=false,...args){
+  if(seen.has(key))return
+  seen.add(key)
+  const line=t(text).replace(/@(\d)/g,(_,j)=>args[j])
+  if(forPDF)pool.set(key,line)
+  ;(first?priority:normal).push(line)
+ }
+ if(!p)askOne('price','Какова актуальная цена продажи объекта и чем она обоснована?|What is the current asking price and what supports it?|Wie hoch ist der aktuelle Angebotspreis und wie wird er begründet?',true)
+ if(!area)askOne('area','Какова подтверждённая площадь объекта и какая её часть доступна для сдачи в аренду?|What is the verified floor area and how much is lettable?|Wie groß ist die nachgewiesene Fläche und welcher Anteil ist vermietbar?',true)
+ if(active&&r==null)askOne('rent','Каков фактический годовой арендный доход, что он включает и какие расходы уже вычтены?|What is the actual annual rent, what does it include and which costs have been deducted?|Wie hoch sind die tatsächlichen Jahresmieteinnahmen, was umfassen sie und welche Kosten sind bereits abgezogen?',true)
+ if(y==null)askOne('yield','Какова заявленная продавцом доходность, по какой методике она рассчитана и какие расходы учтены?|What yield does the seller quote, how is it calculated and which costs are included?|Welche Rendite gibt der Verkäufer an, wie wird sie berechnet und welche Kosten sind berücksichtigt?',true)
+ if(active&&w==null)askOne('term','Каковы оставшиеся сроки действующих договоров аренды, если они есть, и условия продления и досрочного расторжения?|What terms remain on any current leases and what renewal and break provisions apply?|Welche Restlaufzeiten, Verlängerungsoptionen und vorzeitigen Kündigungsrechte gelten für etwaige laufende Mietverträge?',true)
+ if(!land)askOne('land','В какой федеральной земле Германии расположен объект?|In which German federal state is the property located?|In welchem deutschen Bundesland liegt das Objekt?',true)
+ if(active){
+  if(c==null||C)askOne('owner',C?'Каковы фактические ежегодные невозмещаемые расходы собственника за последние три года и какие из них уже вычтены из аренды?|What were annual non-recoverable owner costs over the past three years and which were deducted from rent?|Wie hoch waren die nicht umlagefähigen Eigentümerkosten in jedem der letzten drei Jahre und welche wurden bereits von der Miete abgezogen?':'Каковы фактические ежегодные невозмещаемые расходы собственника за каждый из последних трёх лет?|What were the owner’s actual non-recoverable costs in each of the past three years?|Wie hoch waren die tatsächlichen nicht umlagefähigen Eigentümerkosten in jedem der letzten drei Jahre?',!C)
+  if(v==null||V)askOne('loss',V?'Какие потери от простоя, неплатежей, арендных каникул и скидок уже вычтены и каковы фактические потери за три года?|Which vacancy, default, rent-free and discount losses have been deducted and what were actual losses over three years?|Welche Ausfälle durch Leerstand, Zahlungsausfälle, mietfreie Zeiten und Rabatte wurden abgezogen und wie hoch waren die tatsächlichen Verluste der letzten drei Jahre?':'Каковы фактические потери от вакантности, неплатежей, арендных каникул и скидок за последние три года?|What losses arose from vacancy, non-payment, rent-free periods and discounts in the past three years?|Wie hoch waren die Verluste durch Leerstand, Zahlungsausfälle, mietfreie Zeiten und Rabatte in den letzten drei Jahren?',!V)
+ }else{
+  if(!C&&c==null)askOne('owner',r>0?'Какие ежегодные невозмещаемые расходы собственника учтены и как они подтверждены?|Which annual non-recoverable owner costs are included and what supports them?|Welche jährlichen nicht umlagefähigen Eigentümerkosten sind berücksichtigt und wie sind sie belegt?':'Какие ежегодные невозмещаемые расходы ожидаются после ввода объекта в эксплуатацию?|What annual non-recoverable costs are expected after completion?|Welche jährlichen nicht umlagefähigen Kosten werden nach Inbetriebnahme erwartet?',true)
+  if(!V&&v==null)askOne('loss',r>0?'Какие потери от вакантности, неплатежей и арендных каникул учтены и на чём основана оценка?|Which losses from vacancy, non-payment and rent-free periods are included and on what basis?|Welche Ausfälle durch Leerstand, Zahlungsausfälle und mietfreie Zeiten sind berücksichtigt und auf welcher Grundlage?':'Какие потери от первоначальной вакантности, неплатежей и арендных каникул заложены в прогноз?|What initial vacancy, bad debt and rent-free allowances are built into the forecast?|Welche Ausfälle durch anfänglichen Leerstand, Zahlungsausfälle und mietfreie Zeiten sind einkalkuliert?',true)
+ }
+ if(other==null)askOne('broker','Предусмотрена ли брокерская комиссия, каков её размер, кто её оплачивает и включён ли НДС?|Is a brokerage fee payable, how much is it, who pays it and does it include VAT?|Fällt eine Maklerprovision an, wie hoch ist sie, wer trägt sie und ist die Umsatzsteuer enthalten?',true)
+ if(notary==null)askOne('notary','Каковы ожидаемые нотариальные расходы при приобретении объекта?|What notary fees are expected for the purchase?|Welche Notarkosten sind beim Erwerb zu erwarten?',true)
+ if(reg==null)askOne('registry','Каковы ожидаемые расходы на регистрацию перехода собственности?|What fees are expected for registering the transfer of ownership?|Welche Kosten sind für die Eigentumsumschreibung im Grundbuch zu erwarten?',true)
+ const total=byItem?null:mode===1?sum:k
+ if(total==null&&(!byItem||other==null))askOne('cost','Какие ещё расходы необходимо учесть при покупке и какова полная сумма дополнительных затрат?|What other purchase costs apply and what is the total of all acquisition costs beyond the price?|Welche weiteren Erwerbskosten fallen an und wie hoch sind die Kaufnebenkosten insgesamt?',true)
+ if(total!=null)askOne('cost','Какие статьи входят в указанные расходы на приобретение (@0) и какие затраты возможны сверх этой суммы?|Which items make up the stated acquisition costs (@0) and what additional costs may apply?|Welche Positionen umfassen die angegebenen Kaufnebenkosten (@0) und welche Kosten können hinzukommen?',false,mode===1?eur(total):pct(total))
+ if(byItem&&other!=null)askOne('cost','Как распределяются @0 между комиссией и прочими затратами, кто оплачивает комиссию, включён ли НДС и все ли расходы учтены?|How is @0 split between brokerage and other costs, who pays the fee, is VAT included and are all costs covered?|Wie verteilen sich @0 auf Provision und sonstige Kosten, wer zahlt die Provision, ist Umsatzsteuer enthalten und sind alle Kosten erfasst?',false,eur(other))
+ if(byItem&&(notary!=null||reg!=null)){
+ const parts=[15,16].filter(j=>d[j]!=null).map(j=>t(labels[j]).split(',')[0]+' — '+eur(d[j]))
+ askOne('fees','Чем подтверждены указанные суммы (@0)?|What supports the stated fees (@0)?|Wie sind die angegebenen Gebühren belegt (@0)?',false,parts.join(', '))
+ }
+ if(p)askOne('price','Какая оценка или сопоставимые сделки подтверждают цену @0?|Which valuation or comparable sales support the asking price of @0?|Welches Gutachten oder welche Vergleichsverkäufe stützen den Kaufpreis von @0?',false,eur(p))
+ if(area)askOne('area','Чем подтверждена площадь @0 м² и какая её часть пригодна для сдачи в аренду?|What documents confirm the @0 m² floor area and how much is lettable?|Welcher Nachweis liegt für die Fläche von @0 m² vor und welcher Anteil ist vermietbar?',false,num(area))
+ if(y!=null)askOne('yield','Как рассчитана заявленная доходность @0 и какие доходы, расходы и затраты на приобретение учтены?|How was the quoted yield of @0 calculated and which income, expenses and acquisition costs were included?|Wie wurde die angegebene Rendite von @0 berechnet und welche Einnahmen, Aufwendungen und Kaufnebenkosten wurden berücksichtigt?',false,pct(y))
+ if(active){
+ if(r!=null)askOne('rent','Что включает указанная годовая аренда @0, это фактический или прогнозный доход и какие расходы уже вычтены?|What does the annual rent of @0 include, is it actual or projected and which costs have been deducted?|Was umfasst die angegebene Jahresmiete von @0, ist sie tatsächlich erzielt oder prognostiziert und welche Kosten wurden bereits abgezogen?',false,eur(r))
+ if(w!=null)askOne('term','Как рассчитан WALT (@0), каковы остаточные сроки аренды и как учтены условия продления и досрочного расторжения?|How was the WALT of @0 calculated, what lease terms remain and how were renewal and break options treated?|Wie wurde die WALT von @0 berechnet, welche Restlaufzeiten bestehen und wie wurden Verlängerungs- und Kündigungsoptionen berücksichtigt?',false,num(w)+' '+[({one:'год',few:'года',many:'лет',other:'года'})[new Intl.PluralRules('ru').select(w)],w===1?'year':'years',w===1?'Jahr':'Jahren'][L])
+ askOne('leases','Можно ли получить действующие договоры аренды со всеми дополнениями, если применимо?|May we have copies of any current leases and all amendments?|Können Sie gegebenenfalls die laufenden Mietverträge samt allen Nachträgen vorlegen?')
+ askOne('tenant','Если объект сдан в аренду, какое юридическое лицо является арендатором по каждому договору и какие гарантии исполнения предоставлены?|If leased, which legal entity is the tenant under each lease and what performance guarantees are provided?|Welche juristische Person ist bei Vermietung jeweils Vertragspartner und welche Sicherheiten bestehen für die Vertragserfüllung?')
+ askOne('index','Если применимо, каковы условия, периодичность и механизм индексации арендной платы?|Where applicable, what triggers rent indexation, how often does it occur and how is it calculated?|Welche Voraussetzungen, Intervalle und Berechnungsregeln gelten gegebenenfalls für die Mietindexierung?')
+ }
+ if(!C&&c!=null)askOne('owner',active?'Как соотносятся расходы собственника @0 в год с фактическими невозмещаемыми расходами за каждый из последних трёх лет?|How do annual owner costs of @0 compare with actual non-recoverable costs in each of the past three years?|Wie verhalten sich @0 pro Jahr zu den tatsächlichen nicht umlagefähigen Eigentümerkosten in jedem der letzten drei Jahre?':r>0?'На чём основаны указанные расходы собственника @0 в год?|What supports the stated annual owner costs of @0?|Worauf beruhen die angegebenen jährlichen Eigentümerkosten von @0?':'Чем обоснована оценка расходов собственника @0 в год?|What supports the annual owner cost estimate of @0?|Wie ist die Schätzung der jährlichen Eigentümerkosten von @0 begründet?',false,eur(c))
+ if(!V&&v!=null)askOne('loss',active?'Как оценка потерь @0 соотносится с вакантностью, неплатежами, скидками и арендными каникулами за последние три года?|How does the @0 loss estimate compare with vacancy, defaults, discounts and rent-free periods over the past three years?|Wie passt der Ansatz von @0 zu Leerstand, Zahlungsausfällen, Rabatten und mietfreien Zeiten der letzten drei Jahre?':r>0?'На чём основаны указанные потери аренды @0?|What supports the stated rental loss of @0?|Worauf beruht der angegebene Mietausfall von @0?':'Чем обоснован прогноз потерь аренды @0?|What supports the projected rental loss of @0?|Wie ist der prognostizierte Mietausfall von @0 begründet?',false,pct(v))
+ if(![1,9,10].includes(kind))askOne('repairs','Кто отвечает за текущий и капитальный ремонт здания?|Who is responsible for routine maintenance and major building repairs?|Wer ist für die laufende Instandhaltung und größere Instandsetzungen des Gebäudes zuständig?')
+ if(![3,8,10].includes(kind))askOne('works','Какие крупные ремонтные работы и капитальные вложения потребуются в ближайшие пять лет?|What major repairs and capital expenditure will be required over the next five years?|Welche größeren Reparaturen und Investitionen sind in den nächsten fünf Jahren erforderlich?')
+ askOne('defects','Есть ли технические дефекты, обязательные предписания или ограничения эксплуатации?|Are there any defects, binding regulatory orders or restrictions on use?|Gibt es technische Mängel, behördliche Auflagen oder Nutzungsbeschränkungen?')
+ askOne('title','Можно ли получить актуальную выписку из Grundbuch и сведения об обременениях объекта?|May we have a current land register extract (Grundbuch) and details of any encumbrances?|Können Sie einen aktuellen Grundbuchauszug und Angaben zu etwaigen Belastungen vorlegen?')
+ if(!dev)askOne('landrights','Продаётся ли участок в собственность или используется на основании Erbbaurecht либо иного договора?|Is land ownership included or is the land held under a hereditary building right (Erbbaurecht) or another agreement?|Wird das Grundstück mitverkauft oder besteht ein Erbbaurecht oder ein anderer Nutzungsvertrag?')
+ askOne('energy','Есть ли действующий энергетический сертификат, если он необходим для этого объекта?|Is a valid energy performance certificate available if required for this property?|Liegt ein gültiger Energieausweis vor, sofern er für dieses Objekt erforderlich ist?')
+ if(kind!==4)askOne('environment','Известны ли экологические риски или загрязнения участка?|Are there any known environmental risks or site contamination?|Sind Umweltrisiken oder Verunreinigungen des Grundstücks bekannt?')
+ askOne('transfer','Какие обязательства и действующие договоры переходят к покупателю после приобретения?|Which obligations and existing contracts pass to the buyer on completion?|Welche Pflichten und bestehenden Verträge gehen beim Erwerb auf den Käufer über?')
+ askOne('deal','Продаётся сама недвижимость или доля в компании, владеющей объектом?|Is the property itself being sold or a stake in the company that owns it?|Wird die Immobilie selbst oder eine Beteiligung an der Eigentümergesellschaft verkauft?')
+ if(kind!==5)askOne('vat','Каков налоговый режим сделки, включая применимость НДС?|How is the transaction taxed and does VAT apply?|Wie wird die Transaktion steuerlich behandelt und fällt Umsatzsteuer an?')
+ const specific=(sellerCatalog[kind]||[]).map(t)
+ if(dev&&r>0){
+  specific[8]=t('Указанный годовой арендный доход @0 уже получен, предусмотрен заключёнными договорами на будущие периоды или является прогнозом? Чем подтверждена сумма?|Is the stated annual rent of @0 income already received, future rent secured by signed leases or a forecast? What evidence supports the amount?|Handelt es sich bei der angegebenen Jahresmiete von @0 um bereits erzielte Einnahmen, vertraglich vereinbarte künftige Mieten oder eine Prognose? Wie ist der Betrag belegt?').replace('@0',eur(r))
+ }
+  if(forPDF){
+  const ranks={
+   0:[0,1,2,4,6],1:[0,1,2,4,6],2:[0,1,2,3,5],3:[0,1,2,3,6],
+   4:[0,1,2,3,6],5:[0,1,2,4,8],7:[0,1,4,5,6],8:[0,1,4,5,7],
+   9:[0,1,2,3,5],10:[0,1,3,6,8]
+  }
+  const picked=(ranks[kind]||[]).map(j=>specific[j])
+  if(kind===7)picked[0]=t('Если ресторан сдан в аренду, какое юридическое лицо указано в договоре — головная компания сети, франчайзи или независимый оператор?|If leased, which legal entity is named as tenant — the restaurant chain’s parent company, a franchisee or an independent operator?|Welche juristische Person ist bei Vermietung als Mieter eingetragen – die Konzernmutter der Restaurantkette, ein Franchisenehmer oder ein unabhängiger Betreiber?')
+  const keys=[]
+  if(!p)keys.push('price')
+  if(active&&r==null)keys.push('rent')
+  if(active&&w==null)keys.push('term')
+  if(!C&&c==null)keys.push('owner')
+  if(!V&&v==null)keys.push('loss')
+  if(total==null&&(!byItem||other==null||notary==null||reg==null)){
+   if(other==null&&notary==null&&reg==null){
+    pool.set('cost',t('Каковы полные расходы на покупку с учётом нотариуса, регистрации и возможной комиссии, кто платит комиссию и включён ли в неё НДС?|What are the total acquisition costs including notary fees, registration and any brokerage fee, who pays the brokerage fee and does it include VAT?|Wie hoch sind die gesamten Kaufnebenkosten einschließlich Notar, Grundbuch und etwaiger Maklerprovision, wer trägt die Provision und enthält sie die Umsatzsteuer?'))
+    keys.push('cost')
+   }else if(byItem)keys.push(...[other==null?'broker':null,notary==null?'notary':null,reg==null?'registry':null].filter(Boolean))
+   else keys.push('cost')
+  }
+  if(y==null)keys.push('yield')
+  if(!area&&kind!==5)keys.push('area')
+  if(byItem&&!land)keys.push('land')
+  if(active){
+   if(![2,3,7].includes(kind))keys.push('tenant')
+   keys.push('leases','index')
+  }
+  keys.push('deal','transfer')
+  if(kind!==5)keys.push('vat')
+  if(!picked.length)keys.push('repairs','title')
+  const limit=picked.length?9:7
+  for(const key of new Set(keys)){
+   if(picked.length>=limit)break
+   if(pool.has(key))picked.push(pool.get(key))
+  }
+  return [...new Set(picked)]
+ }
+ return [...new Set([...priority,...normal,...specific])]
+}
+function list(d,forPDF=false){return '<h2>'+t(ask)+'</h2><ol>'+questions(d,forPDF).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'}
+async function copyList(){
+let box=$('copybox');box.value=data[i][0]+'\n'+questions(data[i]).map((s,j)=>(j+1)+'. '+s).join('\n')
+let done=false
+try{await navigator.clipboard.writeText(box.value);done=true}catch{box.hidden=false;box.focus();box.select();try{done=document.execCommand('copy')}catch{}}
+box.hidden=done;$('status').textContent=done?t('Скопировано|Copied|Kopiert'):t('Скопируйте выделенный текст|Copy the selected text|Markierten Text kopieren')}
+const printLabel='Включить вопросы в PDF|Include questions in PDF|Fragen in PDF aufnehmen'
+let withQ=false
+function seller(d){return '<article><b class="tag">'+nameOf(d)+'</b>'+list(d)+'<button class="dark" onclick="copyList()">'+t('Копировать вопросы|Copy questions|Fragen kopieren')+'</button> <span id="status" role="status"></span><textarea id="copybox" readonly hidden></textarea></article>'}
+function purchaseText(d){return d[12]===2?fmt(d[2]?amount(d):null,5)+' · '+lands[d[14]||0]+' · '+(d[14]?f(rates[d[14]],1)+' %':'—'):d[12]===1?fmt(d[13],5):fmt(d[7],0)}
+function costReport(d){return '<p>'+t(ways[d[12]||0])+' · '+purchaseText(d)+'</p>'+breakdown(d)+(d[12]===2?'<p>'+[15,16,17].map(j=>t(labels[j])+' '+inputValue(d,j)).join(' · ')+'</p>'+citation(true):'')}
+const nameOf=d=>esc(d[0])||'—',opts=(a,n)=>a.map((s,j)=>'<option '+(j===n?'selected':'')+'>'+s+'</option>').join('')
+function field(j){let d=data[i];return '<label class="'+([0,7,13,17].includes(j)?'wide':'')+'">'+t(labels[j])+(j===1?'<select onchange="data[i][1]=this.selectedIndex;save()">'+opts(tr(types),d[1])+'</select>':'<input id="n'+j+'" '+(j?'type="number" inputmode="decimal" step="any" min="'+([2,5].includes(j)?'0.000001':'0')+'" '+(j===9?'max="100"':''):'maxlength="65"')+' value="'+esc(d[j]??'')+'" oninput="edit('+j+',this)">')+'</label>'}
+function edit(j,e){data[i][j]=j?(e.validity.valid&&e.value!==''?+e.value:null):e.value;if(!j){$('heading').innerHTML=nameOf(data[i]);$('pick').options[i].text=e.value||'—'}save();update()}
+function go(p){page=p;shift=0;render();window.scrollTo(0,0)}
+function add(){i=data.push(['',0,...Array(8).fill(null),false,false])-1;go(0);$('n0').focus()}
+function removeOne(){if(confirm(t('Удалить объект? |Delete property? |Objekt löschen? ')+data[i][0])){data.splice(i,1);i=0;go(0)}}
+const scenarios=['Изменение цены|Price change|Preisänderung','Изменение аренды|Rent change|Mietänderung'],sensitivity='Чувствительность доходности|Yield sensitivity|Renditesensitivität'
+function render(){
+document.documentElement.lang=locales[L].slice(0,2);$('lang').selectedIndex=L;save()
+$('pdf').textContent=t('↓  Отчёт PDF|↓  PDF report|↓  PDF-Bericht')
+$('tabs').innerHTML=tr(['Анализ объекта|Analysis|Analyse','Сравнение|Comparison|Vergleich','Методика|Methodology|Methodik','Вопросы продавцу|Seller questions|Verkäuferfragen']).map((s,j)=>'<button class="'+(page===j?'on':'')+'" onclick="go('+j+')">'+s+(j===1?' ('+data.length+')':'')+'</button>').join('')
+let d=data[i]
+$('view').innerHTML='<div class="row title"><div><div class="tag">'+t('Германия · Коммерческая недвижимость|Germany · Commercial real estate|Deutschland · Gewerbeimmobilien')+'</div><h1 id="heading">'+(page?$('tabs').children[page].textContent:nameOf(d))+'</h1></div><select aria-label="Property" class="push" id="pick" onchange="i=this.selectedIndex;go(page===3?3:0)">'+opts(data.map(nameOf),i)+'</select><button class="dark" onclick="add()">＋ '+t('Объект|Property|Objekt')+'</button></div>'+
+('<label class="printOpt"><input type="checkbox" id="include" '+(withQ?'checked':'')+' onchange="withQ=this.checked"> '+t(printLabel)+'</label>')+(page===3?seller(d):page===2?'<article><p>'+t(caution)+'</p>'+citation()+'<p>www.gtai.de/en/invest/investment-guide/corporate-taxation-in-germany</p><p>'+t(extra)+'</p>'+metrics.map((s,j)=>'<hr><b>'+t(s)+'</b><p>'+t(descriptions[j])+'</p>').join('')+'</article>':page===1?compareAll():
+'<div class="layout"><div><article><h2>'+t('Параметры объекта|Property details|Objektdaten')+'</h2><div class="fields">'+[0,1,5,2,3,4,6].map(field).join('')+'</div><hr><h2>'+t('Расходы и потери|Costs and losses|Kosten und Ausfälle')+'</h2>'+acquisition(d)+'<p class="note">'+t(caution)+'</p>'+[8,9].map(j=>'<div class="fields">'+(d[j+2]?'<b>'+t(labels[j])+'</b>':field(j).replace('class=""','class="wide"'))+'</div><p><label><input type="checkbox" '+(d[j+2]?'checked':'')+' onchange="data[i]['+(j+2)+']=this.checked;render()"> '+t(included)+'</label></p><p class="note">'+t(help[j-7])+'</p>').join('')+(data.length>1?'<button onclick="removeOne()">'+t('Удалить объект|Delete property|Objekt löschen')+'</button>':'')+'</article></div><div><div id="results" aria-live="polite"></div><article><div class="row"><h2>'+t(sensitivity)+'</h2><select class="push" id="scenario" onchange="mode=this.selectedIndex;shift=0;update()">'+opts(tr(scenarios),mode)+'</select></div><div id="chart"></div></article><article><details><summary>'+t('Как рассчитаны показатели?|How are metrics calculated?|Wie wird gerechnet?')+'</summary>'+metrics.map((s,j)=>'<p><b>'+t(s)+'</b> · '+t(descriptions[j])+'</p>').join('')+'<p>'+t(extra)+'</p></details></article></div></div>')
+if(!page)update();refreshTax()}
+function compareAll(){return '<article class="scroll"><table><tr><th>'+t(labels[0])+'</th>'+data.map((d,j)=>'<th><button onclick="i='+j+';go(0)">'+nameOf(d)+' ↗</button></th>').join('')+'</tr>'+[...metrics,...labels.slice(1,10).map((s,k)=>k===6?costs:s)].map((s,j)=>'<tr><td>'+t(s)+'</td>'+data.map(d=>'<td data-name="'+nameOf(d)+'">'+(j===13?purchaseText(d):j<7?fmt(calc(d)[j],j):inputValue(d,j-6))+'</td>').join('')+'</tr>').join('')+'</table></article>'+data.map(d=>warning(d)?'<b>'+nameOf(d)+'</b>'+warning(d):'').join('')}
+function inputValue(d,j){return j===1?t(types[d[1]]):(j===8||j===9)&&d[j+2]?t(included):d[j]==null?'—':d[j].toLocaleString(locales[L],{maximumFractionDigits:6})}
+function plot(d,m,x){
+if(calc(d)[0]==null)return '<p>'+t('Укажите цену и аренду.|Enter price and rent.|Preis und Miete angeben.')+'</p>'
+let compact=innerWidth<=620,H=compact?306:194;let a=Array.from({length:41},(_,j)=>calc(d,j-20,m)),values=a.flatMap(r=>r.slice(0,2)),lo=Math.floor(Math.min(...values)*2)/2-.25,hi=Math.ceil(Math.max(...values)*2)/2+.25,X=j=>110+j*12,Y=v=>20+H*(hi-v)/(hi-lo),r=a[x+20]
+let s='<div class="legend" style="margin:18px 0"><b>● '+t(metrics[0])+' '+fmt(r[0],0)+'</b><span>● '+t(metrics[1])+' '+fmt(r[1],1)+'</span></div><svg class="plot" viewBox="0 0 660 '+(H+64)+'" font-size="13" fill="#62748a">'
+for(let j=0;j<=4;j++){let v=hi-j*(hi-lo)/4;s+='<path stroke="#dae2ea" stroke-dasharray="4 4" d="M110 '+Y(v)+'H590"/><text x="103" text-anchor="end" y="'+(Y(v)+4)+'">'+f(v,Math.abs(v)>=100?0:2)+'%</text><text x="'+X(j*10)+'" y="'+(H+49)+'" text-anchor="middle">'+(j*10-20)+'%</text>'}
+s+='<path stroke="#8397ae" stroke-dasharray="4 3" d="M'+X(x+20)+' 15v'+(H+6)+'"/>'
+for(let j of [1,0]){let color=j?'#193d61':'#bc8b38',points=a.map((r,k)=>X(k)+','+Y(r[j])).join(' ')
+s+='<polyline fill="none" stroke="'+color+'" stroke-width="3.5" points="'+points+'"/><circle cx="'+X(x+20)+'" cy="'+Y(r[j])+'" r="6" fill="'+color+'" stroke="white" stroke-width="2"/>'}
+return s+'</svg>'}
+window.addEventListener('resize',()=>{if($('graph'))draw()});function draw(){ $('graph').innerHTML=plot(data[i],mode,shift);if($('delta'))$('delta').textContent=(shift>0?'+':'')+shift+' %'}
+function update(){let d=data[i],r=calc(d);$('subtotal').innerHTML=breakdown(d)
+$('results').innerHTML=warning(d)+'<div class="tiles">'+r.slice(0,6).map((n,j)=>'<div title="'+t(descriptions[j])+'" class="tile '+(!j?'hero':'')+'">'+t(metrics[j])+'<b>'+fmt(n,j)+'</b></div>').join('')+'</div>'
+$('chart').innerHTML='<div id="graph"></div>'+(r[0]==null?'':'<div class="row">'+t(scenarios[mode])+' <b id="delta"></b><button class="push" onclick="shift=0;update()">↺ 0 %</button></div><input aria-label="'+t(scenarios[mode])+'" type="range" min="-20" max="20" value="'+shift+'" oninput="shift=+this.value;draw()">')+'<hr><div class="row">'+t(metrics[6])+'<b class="push">'+fmt(r[6],6)+'</b></div>';draw()}
+function report(){
+$('paper').innerHTML=(page===1?data:[data[i]]).map(d=>'<section><b>PROPERTY ACCESS &nbsp; / &nbsp; Commercial Real Estate Analyzer</b> · '+new Date().toLocaleDateString(locales[L])+'<h1>'+nameOf(d)+'</h1>'+warning(d)+'<table>'+labels.slice(1,10).map((s,j)=>j===6?'':'<tr><td>'+t(s)+'</td><td>'+inputValue(d,j+1)+'</td></tr>').join('')+calc(d).map((n,j)=>'<tr><th>'+t(metrics[j])+'</th><th>'+fmt(n,j)+'</th></tr>').join('')+'</table>'+costReport(d)+'<p>'+t(descriptions[6])+' '+t(descriptions[0])+'</p><b>'+t(sensitivity)+' · '+t(scenarios[mode])+' '+shift+'%</b>'+plot(d,mode,shift)+'<small>'+t(extra)+'</small></section>'+(withQ?'<section><h1>'+nameOf(d)+'</h1>'+list(d,true)+'</section>':'')).join('')
+window.print()}
+$('lang').onchange=e=>{L=e.target.selectedIndex;render()};render();checkTax()
+</script></html>
